@@ -33,7 +33,11 @@ class LoginController extends Controller
 
             $user = Auth::user();
 
-            if ($user->role === 'educator') {
+            if ($user->isAdmin()) {
+                return redirect()->intended(route('admin.dashboard'));
+            }
+
+            if ($user->isEducator()) {
                 return redirect()->intended(route('educator.dashboard'));
             }
 

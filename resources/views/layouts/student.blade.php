@@ -45,6 +45,11 @@
                 <i class="bi bi-graph-up-arrow"></i>
                 <span>Progress</span>
             </a>
+            <a href="{{ route('student.subjects.index') }}"
+               class="nav-link {{ request()->routeIs('student.subjects.*') ? 'active' : '' }}">
+                <i class="bi bi-book"></i>
+                <span>My Subjects</span>
+            </a>
             <a href="{{ route('student.notices.index') }}"
                class="nav-link {{ request()->routeIs('student.notices.*') ? 'active' : '' }}">
                 <i class="bi bi-megaphone"></i>
@@ -92,6 +97,9 @@
                     <span class="d-none d-md-inline" style="font-size: 0.85rem; font-weight: 500; color: #334155;">
                         {{ auth()->user()->name ?? 'Student' }}
                     </span>
+                    <span class="d-none d-md-inline-flex align-items-center gap-1 role-badge-student">
+                        <i class="bi bi-mortarboard-fill" style="font-size: 0.65rem;"></i> Student
+                    </span>
                     <i class="bi bi-chevron-down" style="font-size: 0.7rem; color: #94A3B8;"></i>
                 </button>
 
@@ -102,6 +110,9 @@
                      @click.away="userMenuOpen = false">
                     <a href="{{ route('notifications.index') }}">
                         <i class="bi bi-bell"></i> Notifications
+                    </a>
+                    <a href="{{ route('student.subjects.index') }}">
+                        <i class="bi bi-book"></i> My Subjects
                     </a>
                     <hr class="my-1">
                     <form method="POST" action="{{ route('logout') }}">

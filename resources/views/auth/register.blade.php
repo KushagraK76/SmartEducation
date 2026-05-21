@@ -112,10 +112,17 @@
 
                             {{-- Subjects Multi-Select --}}
                             <div class="mb-4">
-                                <label class="form-label small fw-semibold text-secondary d-block">
-                                    <span x-show="role === 'student'">Enrolled Subjects</span>
-                                    <span x-show="role === 'educator'">Subjects You Teach</span>
-                                </label>
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <label class="form-label small fw-semibold text-secondary mb-0">
+                                        <span x-show="role === 'student'">Enrolled Subjects</span>
+                                        <span x-show="role === 'educator'">Subjects You Teach</span>
+                                    </label>
+                                    <div class="d-flex gap-2">
+                                        <button type="button" class="btn btn-sm btn-link p-0 text-decoration-none small fw-semibold text-edu-indigo" onclick="toggleAllSubjects(true)">Select All</button>
+                                        <span class="text-secondary small">|</span>
+                                        <button type="button" class="btn btn-sm btn-link p-0 text-decoration-none small fw-semibold text-secondary" onclick="toggleAllSubjects(false)">Deselect All</button>
+                                    </div>
+                                </div>
                                 <div class="row g-2">
                                     @forelse($subjects ?? [] as $subject)
                                         <div class="col-md-6 col-lg-4">
@@ -164,4 +171,11 @@
     .input-group .form-control:focus { box-shadow: none; background: #fff !important; }
     .input-group .form-control { transition: all var(--transition-fast); }
 </style>
+
+<script>
+    function toggleAllSubjects(select) {
+        const checkboxes = document.querySelectorAll('input[name="subjects[]"]');
+        checkboxes.forEach(cb => cb.checked = select);
+    }
+</script>
 @endsection

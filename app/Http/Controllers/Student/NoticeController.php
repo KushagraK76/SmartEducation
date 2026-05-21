@@ -20,7 +20,7 @@ class NoticeController extends Controller
                 $query->whereNull('subject_id')
                       ->orWhereIn('subject_id', $subjectIds);
             })
-            ->with(['subject', 'postedBy'])
+            ->with(['subject', 'author'])
             ->orderBy('created_at', 'desc')
             ->paginate(15);
 

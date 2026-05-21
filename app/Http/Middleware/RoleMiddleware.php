@@ -23,7 +23,9 @@ class RoleMiddleware
 
         if ($user->role !== $role) {
             // Redirect based on actual role to avoid infinite redirect
-            if ($user->role === 'educator') {
+            if ($user->isAdmin()) {
+                return redirect()->route('admin.dashboard')->with('error', 'Unauthorized access.');
+            } elseif ($user->role === 'educator') {
                 return redirect()->route('educator.dashboard')->with('error', 'Unauthorized access.');
             } elseif ($user->role === 'student') {
                 return redirect()->route('student.dashboard')->with('error', 'Unauthorized access.');

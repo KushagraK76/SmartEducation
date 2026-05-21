@@ -3,7 +3,6 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Educator\DashboardController as EducatorDashboardController;
 use App\Http\Controllers\Educator\QuizController as EducatorQuizController;
 use App\Http\Controllers\Educator\OnlineClassController as EducatorOnlineClassController;
@@ -15,7 +14,11 @@ use App\Http\Controllers\Student\OnlineClassController as StudentOnlineClassCont
 use App\Http\Controllers\Student\DoubtController as StudentDoubtController;
 use App\Http\Controllers\Student\ProgressController as StudentProgressController;
 use App\Http\Controllers\Student\NoticeController as StudentNoticeController;
+use App\Http\Controllers\Student\SubjectController as StudentSubjectController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\Admin\LoginController as AdminLoginController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\NoticeController as AdminNoticeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -23,10 +26,15 @@ use App\Http\Controllers\NotificationController;
 |--------------------------------------------------------------------------
 */
 
-// Home redirect
+// Home / Landing Page
 Route::get('/', function () {
-    return redirect()->route('login');
-});
+    if (auth()->check()) {
+        return auth()->user()->role === 'educator'
+            ? redirect()->route('educator.dashboard')
+            : redirect()->route('student.dashboard');
+    }
+    return view('home');
+})->name('home');
 
 // Guest Auth Routes
 Route::middleware('guest')->group(function () {
@@ -34,14 +42,19 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [RegisterController::class, 'register']);
     Route::get('/login', [LoginController::class, 'showForm'])->name('login');
     Route::post('/login', [LoginController::class, 'login']);
-    Route::get('/forgot-password', [ForgotPasswordController::class, 'showForm'])->name('password.request');
-    Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetLink'])->name('password.email');
-    Route::get('/reset-password/{token}', [ForgotPasswordController::class, 'showResetForm'])->name('password.reset');
-    Route::post('/reset-password', [ForgotPasswordController::class, 'reset'])->name('password.update');
+    Route::get('/admin/login', [AdminLoginController::class, 'showForm'])->name('admin.login');
+    Route::post('/admin/login', [AdminLoginController::class, 'login'])->name('admin.login.submit');
 });
 
 // Authenticated Logout Route
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout')->middleware('auth');
+
+// Admin Routes Group
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+    Route::delete('/users/{user}', [AdminDashboardController::class, 'destroyUser'])->name('users.destroy');
+    Route::resource('/notices', AdminNoticeController::class)->except(['show', 'edit', 'update']);
+});
 
 // Educator Routes Group
 Route::middleware(['auth', 'role:educator'])->prefix('educator')->name('educator.')->group(function () {
@@ -80,6 +93,10 @@ Route::middleware(['auth', 'role:student'])->prefix('student')->name('student.')
     // Progress & Notices
     Route::get('/progress', [StudentProgressController::class, 'index'])->name('progress');
     Route::get('/notices', [StudentNoticeController::class, 'index'])->name('notices.index');
+
+    // Subjects management
+    Route::get('/subjects', [StudentSubjectController::class, 'index'])->name('subjects.index');
+    Route::post('/subjects', [StudentSubjectController::class, 'update'])->name('subjects.update');
 });
 
 // Common Authenticated Routes (Notifications)

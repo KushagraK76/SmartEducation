@@ -29,6 +29,7 @@ class OnlineClassController extends Controller
             ->orderBy('scheduled_at', 'desc')
             ->get();
 
-        return view('student.classes.index', compact('upcomingClasses', 'pastClasses'));
+        $classes = $upcomingClasses->merge($pastClasses);
+        return view('student.classes.index', compact('classes', 'upcomingClasses', 'pastClasses'));
     }
 }

@@ -88,6 +88,9 @@
                     <span class="d-none d-md-inline" style="font-size: 0.85rem; font-weight: 500; color: #334155;">
                         {{ auth()->user()->name ?? 'Educator' }}
                     </span>
+                    <span class="d-none d-md-inline-flex align-items-center gap-1 role-badge-educator">
+                        <i class="bi bi-person-workspace" style="font-size: 0.65rem;"></i> Educator
+                    </span>
                     <i class="bi bi-chevron-down" style="font-size: 0.7rem; color: #94A3B8;"></i>
                 </button>
 

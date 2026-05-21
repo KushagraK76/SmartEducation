@@ -37,10 +37,17 @@ class NewNotice extends Notification
      */
     public function toArray(object $notifiable): array
     {
+        $url = route('student.notices.index');
+        if ($notifiable->role === 'educator') {
+            $url = route('educator.dashboard');
+        } elseif ($notifiable->role === 'admin') {
+            $url = route('admin.dashboard');
+        }
+
         return [
             'type' => 'new_notice',
             'message' => "New announcement posted: '{$this->notice->title}'.",
-            'url' => route('student.notices.index'),
+            'url' => $url,
         ];
     }
 }

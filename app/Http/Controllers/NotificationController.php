@@ -10,13 +10,22 @@ class NotificationController extends Controller
     /**
      * List all notifications for the authenticated user.
      */
-    public function index()
-    {
+    public function index(Request $request)
+        {
+    if ($request->expectsJson()) {
         $notifications = Auth::user()
             ->notifications()
-            ->paginate(20);
+            ->latest()
+            ->take(20)
+            ->get();
+        return response()->json($notifications);
+        }
 
-        return view('notifications.index', compact('notifications'));
+    $notifications = Auth::user()
+        ->notifications()
+        ->paginate(20);
+
+    return view('notifications.index', compact('notifications'));
     }
 
     /**

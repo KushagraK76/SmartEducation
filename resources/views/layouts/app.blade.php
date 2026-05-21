@@ -810,6 +810,46 @@
         .input-group-text.bg-light {
             background-color: var(--edu-primary-light-bg) !important;
         }
+
+        /* ─── Topbar Role Badges ─── */
+        .role-badge-educator {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #7c3aed, #6d28d9);
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            box-shadow: 0 2px 8px rgba(124, 58, 237, 0.3);
+            white-space: nowrap;
+        }
+
+        .role-badge-student {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+            white-space: nowrap;
+        }
+
+        .role-badge-admin {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+            white-space: nowrap;
+        }
     </style>
 
     @yield('styles')

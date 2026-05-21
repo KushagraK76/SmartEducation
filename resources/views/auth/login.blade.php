@@ -32,6 +32,12 @@
                             </div>
                         @endif
 
+                        @if(session('success'))
+                            <div class="alert alert-success py-2 px-3 small border-0 mb-3" style="border-radius: 0.5rem; background: #D1FAE5; color: #065F46;">
+                                <i class="bi bi-check-circle me-1"></i> {{ session('success') }}
+                            </div>
+                        @endif
+
                         {{-- Login Form --}}
                         <form method="POST" action="{{ route('login') }}">
                             @csrf
@@ -63,13 +69,12 @@
                                 @enderror
                             </div>
 
-                            {{-- Remember Me & Forgot Password --}}
+                            {{-- Remember Me --}}
                             <div class="d-flex align-items-center justify-content-between mb-4">
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
                                     <label class="form-check-label small text-secondary fw-medium" for="remember">Remember me</label>
                                 </div>
-                                <a href="{{ route('password.request') }}" class="small text-decoration-none fw-semibold" style="color: var(--edu-indigo);">Forgot Password?</a>
                             </div>
 
                             {{-- Login Button --}}
@@ -81,6 +86,13 @@
                             <div class="text-center mt-3">
                                 <span class="small text-secondary fw-medium">Don't have an account? </span>
                                 <a href="{{ route('register') }}" class="small text-decoration-none fw-bold" style="color: var(--edu-primary);">Create Account</a>
+                            </div>
+
+                            <hr class="my-4" style="border-top: 1px dashed rgba(0,0,0,0.15);">
+
+                            {{-- Admin Login Link --}}
+                            <div class="text-center">
+                                <a href="{{ route('admin.login') }}" class="small text-decoration-none fw-semibold" style="color: var(--edu-indigo);"><i class="bi bi-shield-lock-fill me-1"></i>Are you an Admin? Sign In Here</a>
                             </div>
                         </form>
 

@@ -14,6 +14,16 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
+        // 0. Create Admin
+        User::firstOrCreate(
+            ['email' => 'admin@demo.com'],
+            [
+                'name' => 'System Administrator',
+                'password' => Hash::make('password'),
+                'role' => 'admin',
+            ]
+        );
+
         // 1. Create Educator
         $educator = User::firstOrCreate(
             ['email' => 'educator@demo.com'],
