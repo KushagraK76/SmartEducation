@@ -50,14 +50,14 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout')->middleware('auth');
 
 // Admin Routes Group
-Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'nocache', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
     Route::delete('/users/{user}', [AdminDashboardController::class, 'destroyUser'])->name('users.destroy');
     Route::resource('/notices', AdminNoticeController::class)->except(['show', 'edit', 'update']);
 });
 
 // Educator Routes Group
-Route::middleware(['auth', 'role:educator'])->prefix('educator')->name('educator.')->group(function () {
+Route::middleware(['auth', 'nocache', 'role:educator'])->prefix('educator')->name('educator.')->group(function () {
     Route::get('/dashboard', [EducatorDashboardController::class, 'index'])->name('dashboard');
     Route::resource('/quizzes', EducatorQuizController::class);
     Route::resource('/classes', EducatorOnlineClassController::class);
@@ -71,7 +71,7 @@ Route::middleware(['auth', 'role:educator'])->prefix('educator')->name('educator
 });
 
 // Student Routes Group
-Route::middleware(['auth', 'role:student'])->prefix('student')->name('student.')->group(function () {
+Route::middleware(['auth', 'nocache', 'role:student'])->prefix('student')->name('student.')->group(function () {
     Route::get('/dashboard', [StudentDashboardController::class, 'index'])->name('dashboard');
     
     // Quizzes
@@ -100,7 +100,7 @@ Route::middleware(['auth', 'role:student'])->prefix('student')->name('student.')
 });
 
 // Common Authenticated Routes (Notifications)
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'nocache'])->group(function () {
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
     Route::get('/notifications/unread-count', [NotificationController::class, 'unreadCount'])->name('notifications.unread-count');

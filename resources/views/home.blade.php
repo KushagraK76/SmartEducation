@@ -29,6 +29,20 @@
         animation: heroPulse 8s ease-in-out infinite alternate;
     }
 
+    /* Animated grid overlay */
+    .hero-section::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(99, 102, 241, 0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(99, 102, 241, 0.04) 1px, transparent 1px);
+        background-size: 60px 60px;
+        mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black, transparent);
+        -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black, transparent);
+        pointer-events: none;
+    }
+
     @keyframes heroPulse {
         0% { opacity: 0.6; transform: scale(1); }
         100% { opacity: 1; transform: scale(1.05); }
@@ -116,6 +130,28 @@
         display: flex;
         align-items: center;
         gap: 0.75rem;
+    }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        margin-right: 0.75rem;
+    }
+
+    .nav-links a {
+        color: rgba(255,255,255,.65);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.88rem;
+        padding: 0.4rem 0.85rem;
+        border-radius: 0.5rem;
+        transition: all 0.25s;
+    }
+
+    .nav-links a:hover {
+        color: #fff;
+        background: rgba(255,255,255,.08);
     }
 
     .btn-nav-signin {
@@ -414,6 +450,17 @@
         position: relative;
     }
 
+    .roles-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.2), transparent);
+    }
+
     .role-card {
         background: rgba(255,255,255,.03);
         border: 1px solid rgba(99, 102, 241, 0.1);
@@ -475,7 +522,7 @@
     .role-features {
         list-style: none;
         padding: 0;
-        margin: 0 0 2rem;
+        margin: 0;
         text-align: left;
         position: relative;
         z-index: 2;
@@ -497,44 +544,6 @@
         color: #818cf8;
         font-size: 0.9rem;
         flex-shrink: 0;
-    }
-
-    .btn-role {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.7rem 1.75rem;
-        border-radius: 0.65rem;
-        font-weight: 600;
-        font-size: 0.92rem;
-        text-decoration: none;
-        transition: all 0.3s;
-        position: relative;
-        z-index: 2;
-    }
-
-    .btn-role-student {
-        background: linear-gradient(135deg, #6366f1, #818cf8);
-        color: #fff;
-        box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
-    }
-
-    .btn-role-student:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 28px rgba(99, 102, 241, 0.45);
-        color: #fff;
-    }
-
-    .btn-role-educator {
-        background: linear-gradient(135deg, #7c3aed, #a78bfa);
-        color: #fff;
-        box-shadow: 0 6px 20px rgba(124, 58, 237, 0.3);
-    }
-
-    .btn-role-educator:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 28px rgba(124, 58, 237, 0.45);
-        color: #fff;
     }
 
     /* ─── CTA Section ─── */
@@ -587,6 +596,7 @@
         margin: 0 auto 2rem;
         position: relative;
         z-index: 1;
+        line-height: 1.7;
     }
 
     .cta-actions {
@@ -684,6 +694,8 @@
             padding: 0.75rem 1rem;
         }
 
+        .nav-links { display: none; }
+
         .cta-card {
             padding: 2.5rem 1.5rem;
         }
@@ -702,7 +714,6 @@
             justify-content: center;
         }
 
-        .nav-actions .btn-nav-signin span,
         .nav-brand h5 span { display: none; }
     }
 </style>
@@ -719,8 +730,12 @@
         <h5>Edu<span>Smart</span></h5>
     </a>
     <div class="nav-actions">
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#roles">Who It's For</a>
+        </div>
         <a href="{{ route('login') }}" class="btn-nav-signin" id="nav-signin-btn">
-            <span>Sign In</span>
+            Sign In
         </a>
         <a href="{{ route('register') }}" class="btn-nav-signup" id="nav-signup-btn">
             Get Started <i class="bi bi-arrow-right"></i>
@@ -751,12 +766,12 @@
 
         <div class="hero-actions">
             <a href="{{ route('register') }}" class="btn-hero-primary" id="hero-signup-btn">
-                Create Free Account
+                Get Started Free
                 <i class="bi bi-arrow-right-circle-fill"></i>
             </a>
-            <a href="{{ route('login') }}" class="btn-hero-secondary" id="hero-signin-btn">
-                <i class="bi bi-box-arrow-in-right"></i>
-                Sign In
+            <a href="#features" class="btn-hero-secondary" id="hero-explore-btn">
+                <i class="bi bi-grid-3x3-gap-fill"></i>
+                Explore Features
             </a>
         </div>
 
@@ -868,9 +883,6 @@
                         <li><i class="bi bi-check-circle-fill"></i> View progress charts & analytics</li>
                         <li><i class="bi bi-check-circle-fill"></i> Get notified about notices & events</li>
                     </ul>
-                    <a href="{{ route('register') }}" class="btn-role btn-role-student" id="role-student-btn">
-                        Register as Student <i class="bi bi-arrow-right"></i>
-                    </a>
                 </div>
             </div>
 
@@ -888,9 +900,6 @@
                         <li><i class="bi bi-check-circle-fill"></i> Publish notices & announcements</li>
                         <li><i class="bi bi-check-circle-fill"></i> Dashboard with student analytics</li>
                     </ul>
-                    <a href="{{ route('register') }}" class="btn-role btn-role-educator" id="role-educator-btn">
-                        Register as Educator <i class="bi bi-arrow-right"></i>
-                    </a>
                 </div>
             </div>
         </div>
@@ -902,16 +911,15 @@
     <div class="container">
         <div class="cta-card animate-on-scroll">
             <h2>Ready to Transform Your Learning?</h2>
-            <p>Join EduSmart today and experience a smarter way to learn and teach. It's free to get started.</p>
+            <p>Join thousands on EduSmart and experience a smarter way to learn and teach. It's completely free to get started.</p>
             <div class="cta-actions">
                 <a href="{{ route('register') }}" class="btn-hero-primary" id="cta-signup-btn">
-                    Get Started for Free <i class="bi bi-arrow-right-circle-fill"></i>
-                </a>
-                <a href="{{ route('login') }}" class="btn-hero-secondary" id="cta-signin-btn">
-                    <i class="bi bi-box-arrow-in-right"></i>
-                    Already have an account?
+                    Create Your Free Account <i class="bi bi-arrow-right-circle-fill"></i>
                 </a>
             </div>
+            <p style="margin-top: 1rem; margin-bottom: 0; font-size: 0.85rem; color: rgba(165, 180, 252, 0.5); position: relative; z-index: 1;">
+                Already have an account? <a href="{{ route('login') }}" style="color: #a5b4fc; text-decoration: underline; text-underline-offset: 3px;">Sign in here</a>
+            </p>
         </div>
     </div>
 </section>
@@ -929,7 +937,8 @@
             <div class="col-6 col-lg-2 offset-lg-2">
                 <div class="footer-links">
                     <h6>Platform</h6>
-                    <a href="{{ route('login') }}">Sign In</a>
+                    <a href="#features">Features</a>
+                    <a href="#roles">Who It's For</a>
                     <a href="{{ route('register') }}">Create Account</a>
                 </div>
             </div>

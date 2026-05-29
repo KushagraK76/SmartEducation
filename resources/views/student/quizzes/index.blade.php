@@ -2,28 +2,99 @@
 
 @section('page-title', 'My Quizzes')
 
+@section('styles')
+<style>
+    .quiz-page-header {
+        background: linear-gradient(135deg, #1E1B4B 0%, #4338CA 50%, #6366F1 100%);
+        border-radius: 1.25rem;
+        padding: 1.75rem 2rem;
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 16px 36px rgba(30, 27, 75, 0.25);
+        margin-bottom: 1.5rem;
+    }
+    .quiz-page-header::before {
+        content: '';
+        position: absolute;
+        top: -40%;
+        right: -15%;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+        border-radius: 50%;
+    }
+    .quiz-page-header h2 {
+        font-size: 1.5rem;
+        font-weight: 800;
+        margin-bottom: 0.25rem;
+        letter-spacing: -0.02em;
+    }
+    .quiz-page-header p {
+        opacity: 0.8;
+        font-size: 0.9rem;
+        margin: 0;
+    }
+
+    .quiz-card {
+        border: 1px solid #E2E8F0 !important;
+        border-radius: 0.75rem !important;
+        background: #fff !important;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+    .quiz-card:hover {
+        border-color: #C7D2FE !important;
+        box-shadow: 0 12px 28px rgba(99, 102, 241, 0.12) !important;
+        transform: translateY(-4px) !important;
+    }
+
+    .quiz-tabs .nav-link {
+        border-radius: 0.5rem 0.5rem 0 0 !important;
+        padding: 0.6rem 1.25rem;
+        transition: all 0.2s;
+    }
+    .quiz-tabs .nav-link.active {
+        color: #4F46E5 !important;
+        border-bottom: 3px solid #4F46E5 !important;
+        background: rgba(99, 102, 241, 0.04) !important;
+    }
+    .quiz-tabs .nav-link:not(.active):hover {
+        background: rgba(99, 102, 241, 0.04);
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+        animation: fadeInUp 0.45s ease forwards;
+        opacity: 0;
+    }
+</style>
+@endsection
+
 @section('content')
 <div class="container-fluid">
     {{-- Page Header --}}
-    <div class="page-header">
-        <div>
-            <h2>Quizzes</h2>
-            <p class="text-secondary small mb-0">Attempt pending quizzes and review your performance history.</p>
+    <div class="quiz-page-header animate-in">
+        <div style="position: relative; z-index: 1;">
+            <h2>📝 Quizzes</h2>
+            <p>Attempt pending quizzes and review your performance history.</p>
         </div>
     </div>
 
     {{-- Tabs --}}
-    <div class="card border-0 shadow-sm" style="border-radius: 0.75rem;">
+    <div class="card border-0 shadow-sm animate-in" style="border-radius: 1rem;">
         <div class="card-header bg-white border-bottom-0 pt-3 px-3">
-            <ul class="nav nav-tabs border-bottom-0" id="quizTabs" role="tablist">
+            <ul class="nav nav-tabs quiz-tabs border-bottom-0" id="quizTabs" role="tablist">
                 <li class="nav-item" role="presentation">
                     <button class="nav-link active fw-bold text-secondary border-0" id="pending-tab" data-bs-toggle="tab" data-bs-target="#pending" type="button" role="tab" style="font-size: 0.95rem;">
-                        <i class="bi bi-clock-history me-1"></i> Pending Quizzes ({{ $quizzes->count() }})
+                        <i class="bi bi-clock-history me-1"></i> Pending ({{ $quizzes->count() }})
                     </button>
                 </li>
                 <li class="nav-item" role="presentation">
                     <button class="nav-link fw-bold text-secondary border-0" id="completed-tab" data-bs-toggle="tab" data-bs-target="#completed" type="button" role="tab" style="font-size: 0.95rem;">
-                        <i class="bi bi-patch-check me-1"></i> Attempt History ({{ $attempts->count() }})
+                        <i class="bi bi-patch-check me-1"></i> History ({{ $attempts->count() }})
                     </button>
                 </li>
             </ul>
@@ -36,11 +107,11 @@
                     <div class="row g-3">
                         @forelse($quizzes as $quiz)
                             <div class="col-md-6 col-lg-4">
-                                <div class="card h-100 border shadow-none bg-light" style="border-radius: 0.5rem;">
+                                <div class="card quiz-card h-100 border shadow-none">
                                     <div class="card-body d-flex flex-column justify-content-between p-3">
                                         <div>
                                             <div class="d-flex justify-content-between align-items-start mb-2">
-                                                <span class="badge bg-edu-teal-light border">
+                                                <span class="badge" style="background: rgba(99, 102, 241, 0.1); color: #4F46E5; font-weight: 600;">
                                                     {{ $quiz->subject ? $quiz->subject->name : 'N/A' }}
                                                 </span>
                                                 <span class="small text-secondary fw-semibold">
@@ -61,12 +132,12 @@
                                                 </span>
                                             </div>
                                             @if($quiz->deadline->isPast())
-                                                <button class="btn btn-sm btn-secondary w-100" style="border-radius: 0.4rem;" disabled>
-                                                    Closed / Expired
+                                                <button class="btn btn-sm btn-secondary w-100" style="border-radius: 0.5rem;" disabled>
+                                                    <i class="bi bi-lock me-1"></i> Closed / Expired
                                                 </button>
                                             @else
-                                                <a href="{{ route('student.quizzes.show', $quiz->id) }}" class="btn btn-sm btn-student-primary w-100">
-                                                    <i class="bi bi-play-fill me-0.5"></i> Start Quiz
+                                                <a href="{{ route('student.quizzes.show', $quiz->id) }}" class="btn btn-sm w-100 fw-semibold text-white" style="background: linear-gradient(135deg, #6366F1, #4F46E5); border-radius: 0.5rem; box-shadow: 0 4px 12px rgba(99,102,241,0.25);">
+                                                    <i class="bi bi-play-fill me-1"></i> Start Quiz
                                                 </a>
                                             @endif
                                         </div>
@@ -74,7 +145,10 @@
                                 </div>
                             </div>
                         @empty
-                            <div class="col-12 py-4 text-center text-muted small">No pending quizzes assigned to your subjects.</div>
+                            <div class="col-12 py-5 text-center">
+                                <div style="font-size: 2.5rem; margin-bottom: 0.5rem; opacity: 0.4;">🎉</div>
+                                <p class="text-muted small mb-0">No pending quizzes assigned to your subjects.</p>
+                            </div>
                         @endforelse
                     </div>
                 </div>
@@ -135,8 +209,8 @@
 
 <style>
     .nav-tabs .nav-link.active {
-        color: var(--edu-teal) !important;
-        border-bottom: 2px solid var(--edu-teal) !important;
+        color: #4F46E5 !important;
+        border-bottom: 3px solid #4F46E5 !important;
         background: transparent !important;
     }
 </style>

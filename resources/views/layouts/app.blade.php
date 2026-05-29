@@ -77,6 +77,7 @@
             display: flex;
             flex-direction: column;
             box-shadow: 12px 0 34px rgba(15, 23, 42, 0.20);
+            background: linear-gradient(180deg, #1E1B4B 0%, #1a1740 40%, #151231 100%) !important;
         }
 
         .sidebar .sidebar-brand {
@@ -140,6 +141,19 @@
             font-weight: 600;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 12px 24px rgba(0, 0, 0, 0.16);
             backdrop-filter: blur(4px);
+        }
+
+        .sidebar .nav-link.active::before {
+            content: '';
+            position: absolute;
+            left: -0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 60%;
+            border-radius: 0 4px 4px 0;
+            background: linear-gradient(180deg, #818CF8, #6366F1);
+            box-shadow: 0 0 12px rgba(99, 102, 241, 0.5);
         }
 
         .sidebar .nav-link i {
@@ -506,19 +520,30 @@
 
         /* ─── Notice Ticker ─── */
         .notice-ticker {
-            background: var(--edu-primary);
+            background: linear-gradient(135deg, #1E1B4B 0%, #312E81 50%, #4338CA 100%);
             color: #fff;
             padding: 0.65rem 0;
             overflow: hidden;
             position: relative;
             border-radius: 0.75rem;
-            box-shadow: 0 12px 28px rgba(8, 145, 178, 0.20);
+            box-shadow: 0 12px 28px rgba(30, 27, 75, 0.25);
+        }
+
+        .notice-ticker::before {
+            content: '📢';
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+            z-index: 2;
         }
 
         .notice-ticker .ticker-content {
             display: inline-block;
             white-space: nowrap;
             animation: tickerScroll 30s linear infinite;
+            padding-left: 2rem;
         }
 
         @keyframes tickerScroll {
